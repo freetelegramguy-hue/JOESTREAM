@@ -1,88 +1,248 @@
-<! DOCTYPE html>
-  <html>
-    <head>
-     <html lang ="en">
-     <meta charset ="UTF-8"/>
-    </head>
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TetaFlix home</title>
+  
+  <style>
+  
+  *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+  }
+    body{
+      background:#3D4250;
+      text-align: center;
+      margin-top: -20px;
+    }
     
-  <body>
+    nav{
+      display:flex;
+      width:100%;
+      margin:20px auto;
+      padding: 20px;
+      height:70px;
+      background: linear-gradient(-30deg,#FF153B82,#0033FF78);
+      border:1px solid #FFFFFF75;
+      border-radius:10px;
+      justify-content: space-between;
+      align-items: center;
+    }
     
-    <style>
-      body{
-        margin:0;
-        background: #000;
-      }
+    .logo{
+      width: 120px;
       
-      img{
-        width: 100%;
-        height: 400px;
-        object-fit: cover;
-        display: block;
-      }
+    }
+    
+    .nat{
+      color:#fff;
+      margin-top: 30px;
+      text-decoration:none;
+      margin-left: 20px;
       
-      .box{
-        position: relative;
-        width:100%;
-        height: 400px;
-      }
-      
-      .info{
-        margin-top: -170px;
-        margin-left: 30px;
-        position: absolute;
-        color: #fff;
-      }
-      
-      #title{
-        font-family:sans-serif;
-        font-weight: bolder;
-        font-size: 50px;
-        text-shadow: 0px 0px 2px #000;
-      }
-      
-      #desc{
-        margin-top: -30px;
-        margin-left: 50px;
-        font-family: sans-serif;
-        font-weight: 900;
-        font-size:20px;
-        text-shadow: 0px 0px 1px #000;
-      }
-    </style>
-    <div class="box">
-    <img id="pic" src="chosen.jpg">
-      <div class="info">
-        <h1 id="title">The Chosen</h1>
-        <p id="desc">is a Christian historical drama series created by Dallas Jenkins that  [Highlight start] follows the life and ministry of Jesus of Nazareth through the eyes of those around him [Highlight end] . Though often watched in theaters as special events, it is a multi-season show rather than a standalone movie.</p>
-        
-        <button class="play" onclick="alert('playing ...')">▶ Play</button>
-      </div>
+    }
+    
+    a{
+      color: transparent;
+    }
+    
+    #mysearch{
+      width: 200px;
+      height:30px;
+      border:none;
+      margin-left: 3px;
+      background:none;
+      color:white;
+    }
+    
+
+    input{
+      left:20px;
+      outline:none;
+    }
+    
+    #searc{
+      animation: ease-in 3s;
+      display: none;
+      border:2px solid #FFFFFF80;
+      background :#6C6C6C;
+      border-radius: 10px;
+      width:200px;
+      margin:20px auto;
+      margin-top: -14px;
+      justify-content: center;
+    }
+    
+    #mysearch::placeholder{
+      color:white;
+    }
+    
+    .search{
+      margin-top:30px;
+      margin-left:20px;
+      color: #fff;
+      height:50px;
+      width:50px;
+      border-radius: 50px;
+      border:none;
+      background: #00000000;
+      align-items: center;
+    }
+    
+    .nosearch{
+      margin-left:-12px;
+      margin-top:-5px;
+      transform: scale(70%);
+      cursor:pointer;
+    }
+    
+    .ball{
+      background: transparent;
+      border: 3px solid #fff;
+      border-radius: 50px;
+      width:30px;
+      height: 30px;
+      margin-left: 20px;
+    }
+    
+    .line{
+      margin-left: 30px;
+      margin-top: 12px;
+      background: #fff;
+      border-radius: 10px;
+      border: 2px solid #fff;
+      width:4px;
+      height:19px;
+      transform: rotate(-62deg);
+    }
+    
+    #movie{
+      height:150px;
+      overflow-x: scroll;
+      display: flex;
+      color:#fff;
+      gap:20px;
+      margin-left:10px;
+      margin-top:22px;
+    }
+    
+    .card{
+      background: linear-gradient(80deg,#2536F3,#648A0D,#fff);
+      border-radius:10px;
+      border:1px solid #fff;
+      height:120px;
+      width:80px;
+      padding: 20px;
+      text-shadow: 0px 0px 5px #000;
+    }
+    
+    .card:hover{
+      box-shadow: 0px 2px 10px #FF0000;
+    }
+    
+    .card img{
+      width:80px;
+      height:120px;
+      overflow: hidden;
+      margin-left:-20px;
+      margin-top:-20px;
+      border-radius:10px;
+    }
+    
+    .relate{
+      color:white;
+      font-size: 30px;
+      font-weight:bold;
+      text-shadow: 0px 0px 5px #000;
+      margin-left: -700px;
+    }
+  </style>
+  
+</head>
+
+<body>
+  <nav>
+    
+    <!--logo-->
+    <img class="logo" src="/tetaflixcache/logo.png">
+    
+    <a href="tetaflix.html" target="_blank"><h3 class="nat">Home</h3></a>
+    
+    <a href="tetaflix.html" target="_blank"><h3 class="nat">About</h3></a>
+    
+    <button class="search" onclick="show()">
+  <div class="nosearch">
+    <div class="ball">
+      <div class="line"></div>
     </div>
-  </body>
+  </div>
+</button>
+  </nav>
+  
+  <div id="searc">
+  <input id="mysearch" onkeydown="sear()" placeholder="search for movies...."></input>
+  </div>
+  
+    <h class="relate">Related;</h>
+  
+  <div id="movie" >
     
-    <script>
+  
+  <div class="card" data-name="the breakthrough"><img src="breakthrough.jpg"></div>
+  
+  <div class="card" data-name="miracles from heaven"><img src="Miracles.jpg"></div>
+  
+  <div class="card" data-name="the chosen"><a href="video.html?video=The chosen s1 Ep 2_Vj Narts.mp4"><img src="chosen.jpg"></a></div>
+  
+  <div class="card" data-name="the breakthrough"><img src="breakthrough.jpg"></div>
+  
+  <div class="card" data-name="miracles from heaven"><img src="Miracles.jpg"></div>
+  
+  <div class="card" data-name="the chosen"><img src="chosen.jpg"></div>
+  
+  <div class="card" data-name="the breakthrough"><img src="breakthrough.jpg"></div>
+  
+  <div class="card" data-name="miracles from heaven"><img src="Miracles.jpg"></div>
+  
+  <div class="card" data-name="the chosen"><img src="chosen.jpg"></div>
+  
+  <div class="card" data-name="the breakthrough"><img src="breakthrough.jpg"></div>
+  
+  <div class="card" data-name="miracles from heaven"><img src="Miracles.jpg"></div>
+  
+  </div>
+</body>
+
+<script>
+  
+  function show(){
     
-      let pics = [
-        {img:"chosen.jpg", title:"The chosen" ,desc:"is a Christian historical drama series created by Dallas Jenkins that  [Highlight start] follows the life and ministry of Jesus of Nazareth through the eyes of those around him [Highlight end] . Though often watched in theaters as special events, it is a multi-season show rather than a standalone movie."},
-        {img:"Miracles.jpg", title:"Miracles from Heaven" ,desc:"A young girl who was healed by the grace of GOD."},
-        {img:"breakthrough.jpg", title :"Breakthrough" ,desc:"Breakthrough is a 2019 English-language Christian medical drama directed by Roxann Dawson, based on the true story of 14-year-old John Smith's miraculous survival after falling through an icy Missouri lake."}
-      ];
+    let ser = document.getElementById('searc').style.display = 'flex';
+  };
+  
+  function sear(){
+    
+    let typed = document.getElementById('mysearch').value.toLowerCase();
+    
+    let items = document.querySelectorAll('.card');
+    
+    
+    items.forEach(function(oneitem){
+      let name = oneitem.getAttribute('data-name');
       
-      let i = 0;
+      if(name.includes(typed)){
+        oneitem.style.display = 'block';
+      }
       
-      setInterval(function(){
-        i = i + 1;
-        
-        if(i == 3){i = 0;}
-        
-        document.getElementById("pic").src = pics[i].img;
-        
-        document.getElementById('title').innerText = pics[i].title;
-        
-        document.getElementById('desc').innerText = pics[i].desc;
-        
-      },4000);
-      
-      
-    </script>
-  </html>
+      else{
+        oneitem.style.display = 'none';
+      }
+    });
+  };
+  
+</script>
+
+</html>
