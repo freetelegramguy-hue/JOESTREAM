@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>video player</title>
+  
+  <style>
+      
+  *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+  }
+    body{
+      background:#3D4250;
+      text-align: center;
+      margin-top: -20px;
+    }
+    
+    nav{
+      display:flex;
+      width:100%;
+      margin:20px auto;
+      padding: 20px;
+      height:70px;
+      background: linear-gradient(-30deg,#FF153B82,#0033FF78);
+      border:1px solid #FFFFFF75;
+      border-radius:10px;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .logo{
+      width: 120px;
+      
+    }
+    
+    .nat{
+      color:#fff;
+      margin-top: 30px;
+      text-decoration:none;
+      margin-left: 20px;
+      
+    }
+    
+    a{
+      color: transparent;
+    }
+    
+    #mysearch{
+      width: 200px;
+      height:30px;
+      border:none;
+      margin-left: 3px;
+      background:none;
+      color:white;
+    }
+    
+
+    input{
+      left:20px;
+      outline:none;
+    }
+    
+    #sear{
+      animation: ease-in 3s;
+      display: none;
+      border:2px solid #FFFFFF80;
+      background :#6C6C6C;
+      border-radius: 10px;
+      width:200px;
+      margin:20px auto;
+      margin-top: -14px;
+      justify-content: center;
+    }
+    
+    #mysearch::placeholder{
+      color:white;
+    }
+    
+    .search{
+      margin-top:30px;
+      margin-left:20px;
+      color: #fff;
+      height:50px;
+      width:50px;
+      border-radius: 50px;
+      border:none;
+      background: #00000000;
+      align-items: center;
+    }
+    
+    .nosearch{
+      margin-left:-12px;
+      margin-top:-5px;
+      transform: scale(70%);
+      cursor:pointer;
+    }
+    
+    .ball{
+      background: transparent;
+      border: 3px solid #fff;
+      border-radius: 50px;
+      width:30px;
+      height: 30px;
+      margin-left: 20px;
+    }
+    
+    .line{
+      margin-left: 30px;
+      margin-top: 12px;
+      background: #fff;
+      border-radius: 10px;
+      border: 2px solid #fff;
+      width:4px;
+      height:19px;
+      transform: rotate(-62deg);
+    }
+    
+    #vid{
+      width:400px;
+      margin: 20px auto;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+
+<body>
+    <nav>
+    
+    <!--logo-->
+    <img class="logo" src="/tetaflixcache/logo.png">
+    
+    <a href="tetaflix.html" target="_blank"><h3 class="nat">Home</h3></a>
+    
+    <a href="tetaflix.html" target="_blank"><h3 class="nat">About</h3></a>
+    
+    <button class="search" onclick="show()">
+  <div class="nosearch">
+    <div class="ball">
+      <div class="line"></div>
+    </div>
+  </div>
+</button>
+  </nav>
+  
+  <div id="sear">
+  <input id="mysearch" onkeypress="sear()" placeholder="search for movies...."></input>
+  </div>
+  
+  <video id="vid" controls="" autoplay=""></video>
+</body>
+  <script>
+  
+    function show(){
+    
+      let ser = document.getElementById('sear').style.display = 'flex';
+       };
+       
+      const params = new URLSearchParams(window.location.search);
+      
+      const videoFile = params.get('video');
+      
+      if(videoFile){
+        document.getElementById('vid').src = videoFile;
+      };
+  </script>
+</html>
